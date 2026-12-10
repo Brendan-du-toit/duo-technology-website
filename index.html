@@ -247,6 +247,18 @@
   .rot-inline .rotator-word { right: auto; text-align: left; }
   .rot-inline { transition: width .45s cubic-bezier(.22,1,.36,1); }
   .stage { margin-top: 56px !important; }
+  /* ── Laptop/desktop: headline left, product right, both on the first screen ── */
+  @media (min-width: 901px) {
+    section.hero { padding: 40px 0 70px !important; }
+    .hero > .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); grid-template-rows: auto auto auto; column-gap: 56px; align-items: center; text-align: left; max-width: 1320px; }
+    .hero h1.h-display { grid-column: 1; grid-row: 1; align-self: end; margin: 0 0 18px !important; font-size: clamp(36px, 3.5vw, 54px) !important; max-width: none !important; text-wrap: balance; }
+    .hero h1.h-display br { display: none; }
+    .hero .lede { grid-column: 1; grid-row: 2; margin: 0 0 26px !important; max-width: 470px !important; font-size: 17px !important; }
+    .hero .hero-ctas { grid-column: 1; grid-row: 3; align-self: start; justify-content: flex-start; }
+    .stage-box { grid-column: 2; grid-row: 1 / span 3; position: relative; }
+    .stage-box .stage { width: 1160px; height: 620px; max-width: none; margin: 0 !important; transform-origin: top left; }
+    .stage-box .band { left: -60px !important; right: -60px; width: auto !important; transform: none !important; top: -60px !important; bottom: -60px !important; border-radius: 48px !important; }
+  }
   @media (prefers-reduced-motion: reduce) { .stage * { transition: none !important; animation: none !important; } }
   @media print { .sheetwin { display: none; } .appwin .hi, .appwin .t, .appwin .wk, .float { opacity: 1 !important; transform: none !important; } }
 
@@ -657,14 +669,14 @@
 <section class="hero">
   <div class="wrap" data-screen-label="Hero">
     <h1 class="h-display">Turn your <br><span class="hw">spreadsheets</span> into <br>your own software.</h1>
-    <p class="lede sub-rot">Bespoke<span class="sr-only"> operational</span> <span class="rotator rot-inline" aria-hidden="true" data-rotator><span class="rotator-word is-active">operational</span><span class="rotator-word">reporting</span><span class="rotator-word">data</span></span> software for South African SMEs.</p>
+    <p class="lede">Bespoke operational software for South African SMEs. We turn the spreadsheets your business runs on into clean, custom apps, so everyone from the CEO to frontline staff gets the information they need, on any device.</p>
     <div class="hero-ctas">
       <a href="#contact" class="btn btn-primary">
         Send us your spreadsheet
         <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </a>
     </div>
-    <div class="stage" id="demo" aria-hidden="true">
+    <div class="stage-box"><div class="stage" id="demo" aria-hidden="true">
       <div class="band"></div>
       <div class="win sheetwin">
         <div class="bar"><i></i><i></i><i></i><span class="url">Stock_Money_FINAL_v7 (2).xlsx</span></div>
@@ -715,6 +727,7 @@
       </div>
     </div>
     </div>
+  </div>
 </section>
 
 
@@ -1363,6 +1376,22 @@
     if (!('IntersectionObserver' in window)) return go();
     var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { go(); io.disconnect(); } }, { threshold: 0.35 });
     io.observe(st);
+  })();
+</script>
+<script>
+  /* ── Scale the product stage to fit its column on laptops ──── */
+  (function () {
+    var box = document.querySelector('.stage-box'), st = document.getElementById('demo');
+    if (!box || !st) return;
+    var mq = window.matchMedia('(min-width: 901px)');
+    function fit() {
+      if (!mq.matches) { st.style.transform = ''; box.style.height = ''; return; }
+      var k = box.clientWidth / 1160;
+      st.style.transform = 'scale(' + k.toFixed(4) + ')';
+      box.style.height = Math.round(620 * k) + 'px';
+    }
+    fit(); window.addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   })();
 </script>
 </body>
