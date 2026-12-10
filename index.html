@@ -204,6 +204,11 @@
     .kp .wk { padding: 10px 12px; } .kp .wk b { font-size: 18px; } .kp .wk em { display: none; }
     .cols { grid-template-columns: minmax(0,1fr); }
   }
+  /* compact hero so the app shows on the first screen */
+  section.hero { padding-top: 36px !important; }
+  .hero h1.h-display { font-size: clamp(36px, 4.4vw, 62px) !important; max-width: 22ch !important; margin-bottom: 16px !important; line-height: 1.04; }
+  .hero .lede { font-size: 17px !important; max-width: 560px !important; margin-bottom: 22px !important; }
+  .stage { margin-top: 40px !important; }
   @media (prefers-reduced-motion: reduce) { .stage * { transition: none !important; animation: none !important; } }
   @media print { .sheetwin { display: none; } .appwin .hi, .appwin .t, .appwin .wk, .float { opacity: 1 !important; transform: none !important; } }
 
@@ -614,7 +619,7 @@
 <section class="hero">
   <div class="wrap" data-screen-label="Hero">
     <h1 class="h-display">Turn your <span class="hw">spreadsheets</span> into your own software.</h1>
-    <p class="lede">Bespoke operational software for South African SMEs. We turn the spreadsheets your business runs on into clean, custom apps, so everyone from the CEO to frontline staff gets the information they need, on any device.</p>
+    <p class="lede">Bespoke operational software for South African SMEs. Clean, custom apps that give your whole team the right information, on any device.</p>
     <div class="hero-ctas">
       <a href="#contact" class="btn btn-primary">
         Send us your spreadsheet
