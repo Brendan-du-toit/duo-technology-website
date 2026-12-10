@@ -263,17 +263,15 @@
   .band { display: none !important; }
   .stage-box { margin-top: 48px !important; }
   /* Soft watercolour sky in a rounded panel, like the Foreday reference */
-  .hero .sky { position: absolute; left: 16px; right: 16px; top: -84px; bottom: 300px; border-radius: 28px; overflow: hidden; z-index: -1; pointer-events: none;
+  .hero .sky { position: absolute; left: 0; right: 0; top: -300px; bottom: 300px; border-radius: 0 0 40px 40px; overflow: hidden; z-index: -1; pointer-events: none;
     background:
-      radial-gradient(38% 30% at 12% 30%, rgba(255,214,186,.75), transparent 70%),
-      radial-gradient(30% 26% at 90% 62%, rgba(255,214,186,.6), transparent 70%),
       radial-gradient(45% 35% at 72% 14%, rgba(255,255,255,.85), transparent 70%),
       radial-gradient(40% 32% at 30% 78%, rgba(255,255,255,.7), transparent 70%),
       radial-gradient(55% 45% at 50% 45%, rgba(125,190,240,.55), transparent 75%),
       linear-gradient(160deg, #C9E6F8 0%, #B7DDF6 45%, #CDE9F7 100%); }
   .hero .sky::after { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 50% at 50% 30%, rgba(255,255,255,.35), transparent 70%); filter: blur(30px); }
   .hero { position: relative; isolation: isolate; }
-  @media (max-width: 900px) { .hero .sky { left: 8px; right: 8px; bottom: 260px; border-radius: 22px; } }
+  @media (max-width: 900px) { .hero .sky { bottom: 260px; border-radius: 0 0 26px 26px; } }
   .stage-pin { z-index: 1; }
   @media (prefers-reduced-motion: reduce) { .stage * { transition: none !important; animation: none !important; } }
   @media print { .sheetwin { display: none; } .appwin .hi, .appwin .t, .appwin .wk, .float { opacity: 1 !important; transform: none !important; } }
