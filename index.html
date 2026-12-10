@@ -194,6 +194,7 @@
   .fl-right { right: -40px; top: -30px; }
   @media (max-width: 1340px) { .fl-left { left: 10px; } .fl-right { right: 10px; } }
   @media (max-width: 900px) {
+    .hero h1.h-display br { display: none; }
     .stage { height: 520px; }
     .band { top: 120px; bottom: -20px; }
     .ui { grid-template-columns: minmax(0,1fr); }
@@ -208,6 +209,7 @@
   @media (min-width: 901px) and (max-width: 1600px) { html { zoom: .82; } :root { --max: 1240px; } }
   @media (min-width: 901px) and (max-width: 1600px) and (max-height: 700px) { html { zoom: .76; } }
   html { background-color: #0B1E45; }
+  body { display: flow-root; }
   .work-cover { height: 190px !important; min-height: 0 !important; aspect-ratio: auto !important; }
   /* one continuous gradient from the very top, glass nav on top of it */
   body { background: radial-gradient(60% 40% at 18% 8%, rgba(24,72,212,.10), transparent 70%), radial-gradient(50% 35% at 85% 10%, rgba(0,184,64,.08), transparent 70%), linear-gradient(180deg, #EEF3FD 0%, #F6F9FE 640px, #fff 1000px) no-repeat, #fff !important; background-size: 100% 1100px !important; background-repeat: no-repeat !important; }
@@ -232,7 +234,7 @@
   .ml-alt { margin-top: 18px !important; font-size: 14px !important; }
   /* compact hero so the app shows on the first screen */
   section.hero { padding-top: 36px !important; }
-  .hero h1.h-display { font-size: clamp(36px, 4.4vw, 62px) !important; max-width: 22ch !important; margin-bottom: 16px !important; line-height: 1.04; }
+  .hero h1.h-display { font-size: clamp(36px, 4.4vw, 62px) !important; max-width: none !important; margin-bottom: 16px !important; line-height: 1.04; }
   .hero .lede { font-size: 17px !important; max-width: 560px !important; margin-bottom: 22px !important; }
   .stage { margin-top: 40px !important; }
   @media (prefers-reduced-motion: reduce) { .stage * { transition: none !important; animation: none !important; } }
@@ -644,7 +646,7 @@
 <!-- ────────── HERO ────────── -->
 <section class="hero">
   <div class="wrap" data-screen-label="Hero">
-    <h1 class="h-display">Turn your <span class="hw">spreadsheets</span> into your own software.</h1>
+    <h1 class="h-display">Turn your <span class="hw">spreadsheets</span><br>into your own software.</h1>
     <p class="lede">Bespoke operational software for South African SMEs. Clean, custom apps that give your whole team the right information, on any device.</p>
     <div class="hero-ctas">
       <a href="#contact" class="btn btn-primary">
