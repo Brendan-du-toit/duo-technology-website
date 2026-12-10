@@ -238,6 +238,8 @@
   .hero h1.h-display { font-size: clamp(36px, 4.4vw, 62px) !important; max-width: none !important; margin-bottom: 16px !important; line-height: 1.04; }
   .hero .lede { font-size: 17px !important; max-width: 560px !important; margin-bottom: 22px !important; }
   .stage { margin-top: 84px !important; }
+  [data-scroll-device], [data-scroll-head] { transform: none !important; }
+  .scroll-stage { height: auto !important; min-height: 0 !important; padding-top: 110px !important; padding-bottom: 20px !important; }
   @media (prefers-reduced-motion: reduce) { .stage * { transition: none !important; animation: none !important; } }
   @media print { .sheetwin { display: none; } .appwin .hi, .appwin .t, .appwin .wk, .float { opacity: 1 !important; transform: none !important; } }
 
@@ -264,7 +266,7 @@
   .lane .l-icon { background: none !important; color: var(--navy) !important; box-shadow: none !important; width: auto; height: auto; justify-content: flex-start; margin-bottom: 18px; }
   .lane .l-icon .lico { width: 30px; height: 30px; }
   .eyebrow::before { display: none; }
-  section.showcase { padding-top: 0; }
+  section.showcase { padding-top: 0; padding-bottom: 0 !important; }
   .hero h1.h-display { font-size: clamp(40px, 5.4vw, 76px); max-width: 15ch; margin-bottom: 22px; }
   .hero .lede { font-size: 18px; max-width: 600px; margin-bottom: 30px; }
   .scroll-stage {
@@ -711,6 +713,131 @@
 
 
 <!-- ────────── WHAT WE DO ────────── -->
+<!-- ────────── SCROLL SHOWCASE ────────── -->
+<section class="showcase" aria-label="Product showcase">
+  <div class="scroll-stage" data-scroll-stage>
+    <div class="scroll-perspective">
+      <div class="scroll-head" data-scroll-head>
+        <div class="eyebrow">Inside the work</div>
+        <h2 class="h2">The right data, <span class="dim">to the right person.</span></h2>
+        <p class="lede" style="max-width: 700px">Platforms that transform messy, scattered figures into a single screen the whole team can trust. We pull fragmented data out of your spreadsheets, third-party software, and manual imports, turning it into clean, interactive dashboards that give you a complete view of your operations at a glance.</p>
+      </div>
+
+      <div class="device" data-scroll-device>
+        <div class="device-screen">
+          <div class="db" data-screen-label="Dashboard mockup">
+            <div class="db-top"><h3>Dashboard</h3></div>
+            <div class="db-filters">
+              <div class="db-field">
+                <span class="lbl">Year</span>
+                <span class="db-select">2026 <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+              </div>
+              <div class="db-field">
+                <span class="lbl">Budget</span>
+                <span class="db-select wide">Project Lando</span>
+              </div>
+              <span class="db-import">Last import: 17 Feb 2026</span>
+            </div>
+
+            <div class="db-body">
+              <div class="db-kpis">
+                <div class="kpi primary">
+                  <div class="k-lbl">Total budget</div>
+                  <div class="k-val">R 42 021 318,92</div>
+                  <div class="k-sub">Annual · 24% used</div>
+                </div>
+                <div class="kpi green">
+                  <div class="k-lbl">YTD actual expenses</div>
+                  <div class="k-val">R 9 981 100,22</div>
+                  <div class="k-sub">vs R 10 724 184,81 budget</div>
+                </div>
+                <div class="kpi green">
+                  <div class="k-lbl">YTD actual income</div>
+                  <div class="k-val">R 11 311 946,25</div>
+                  <div class="k-sub">vs R 10 514 529,56 budget</div>
+                </div>
+                <div class="kpi green">
+                  <div class="k-lbl">Variance</div>
+                  <div class="k-val">+R 743 084,59</div>
+                  <div class="k-sub">+6,9% vs YTD budget</div>
+                </div>
+              </div>
+
+              <div class="db-cols">
+                <div class="panel">
+                  <div class="panel-head">
+                    <div>
+                      <h4>Budget vs Actual — Year to Date</h4>
+                      <div class="desc">Highest category level only. Open the full Budget vs Actual screen for detail.</div>
+                    </div>
+                    <a class="link" href="#">View full screen</a>
+                  </div>
+                  <table class="bva">
+                    <thead>
+                      <tr><th>Section</th><th>YTD Budget</th><th>YTD Actual</th><th>Variance</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr class="group"><td>Income</td><td>R 10 514 529,56</td><td>R 11 311 946,25</td><td>+R 797 416,69</td></tr>
+                      <tr><td>Diverse Income</td><td>R 9 693 016,23</td><td class="num">R 11 217 587,70</td><td class="pos">+R 1 524 571,47</td></tr>
+                      <tr><td>Rental Income</td><td>R 151 563,30</td><td class="num">R 143 847,31</td><td class="neg">-R 7 715,99</td></tr>
+                      <tr><td>Other Income</td><td>R 510 650,00</td><td class="num">-R 213 687,35</td><td class="neg">-R 724 337,35</td></tr>
+                      <tr class="group"><td>Expenses</td><td>R 10 724 184,81</td><td>R 9 981 100,22</td><td>+R 743 084,59</td></tr>
+                      <tr><td>Subscriptions</td><td>R 240 145,47</td><td class="num">R 222 964,51</td><td class="pos">+R 17 180,96</td></tr>
+                      <tr><td>Capital</td><td>R 552 749,97</td><td class="num">R 64 288,41</td><td class="pos">+R 488 461,56</td></tr>
+                      <tr><td>Specific Events</td><td>R 287 074,65</td><td class="num">R 6 295 336,98</td><td class="neg">-R 6 008 262,33</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="panel">
+                  <div class="panel-head">
+                    <div style="display:flex; align-items:center; gap:9px">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#DC3A2A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                      <h4 style="margin-bottom:0">Risk Alerts</h4>
+                    </div>
+                    <span class="flag">Top 5 of 10 flagged</span>
+                  </div>
+                  <div class="risk-list">
+                    <div class="risk">
+                      <div class="risk-top">
+                        <span class="risk-name">Specific Events</span>
+                        <span class="risk-fig"><span class="pct">548% of annual budget</span><br><span class="over">+R 6 008 262,33 over YTD</span></span>
+                      </div>
+                      <div class="risk-bar"><span style="width:100%; background:#DC3A2A"></span></div>
+                    </div>
+                    <div class="risk">
+                      <div class="risk-top">
+                        <span class="risk-name">Memberships</span>
+                        <span class="risk-fig"><span class="pct">79% of annual budget</span><br><span class="over">+R 20 580,13 over YTD</span></span>
+                      </div>
+                      <div class="risk-bar"><span style="width:79%; background:#DC3A2A"></span></div>
+                    </div>
+                    <div class="risk">
+                      <div class="risk-top">
+                        <span class="risk-name">Printing and Stationary</span>
+                        <span class="risk-fig"><span class="pct" style="color:#C99500">50% of annual budget</span><br><span class="over" style="color:#C99500">+R 120 873,13 over YTD</span></span>
+                      </div>
+                      <div class="risk-bar"><span style="width:50%; background:#F2C94C"></span></div>
+                    </div>
+                    <div class="risk">
+                      <div class="risk-top">
+                        <span class="risk-name">Marketing and Communication</span>
+                        <span class="risk-fig"><span class="pct" style="color:#1848D4">34% of annual budget</span><br><span class="over" style="color:#1848D4">+R 63 788,86 over YTD</span></span>
+                      </div>
+                      <div class="risk-bar"><span style="width:34%; background:#1848D4"></span></div>
+                    </div>
+                    <div class="risk-note">Sections ahead of their YTD spending pace, sorted by most over.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="services" id="what-we-do">
   <div class="wrap">
     <div class="section-head">
