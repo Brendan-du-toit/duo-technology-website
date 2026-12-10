@@ -213,7 +213,7 @@
   body { display: flow-root; }
   .work-cover { height: 190px !important; min-height: 0 !important; aspect-ratio: auto !important; }
   /* one continuous gradient from the very top, glass nav on top of it */
-  body { background: radial-gradient(60% 40% at 18% 8%, rgba(24,72,212,.10), transparent 70%), radial-gradient(50% 35% at 85% 10%, rgba(0,184,64,.08), transparent 70%), linear-gradient(180deg, #EEF3FD 0%, #F6F9FE 640px, #fff 1000px) no-repeat, #fff !important; background-size: 100% 1100px !important; background-repeat: no-repeat !important; }
+  body { background: radial-gradient(55% 45% at 15% 10%, rgba(24,72,212,.24), transparent 70%), radial-gradient(45% 40% at 88% 14%, rgba(0,184,64,.18), transparent 70%), radial-gradient(60% 40% at 50% 60%, rgba(24,72,212,.12), transparent 70%), linear-gradient(180deg, #E2EBFC 0%, #EEF3FD 700px, #fff 1400px) no-repeat, #fff !important; background-size: 100% 1500px !important; background-repeat: no-repeat !important; }
   .hero::before { display: none !important; }
   .nav.nav-glass { position: sticky; top: 12px; margin: 12px 16px 0; padding: 0; border-radius: 18px; background: rgba(255,255,255,.7); backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px); border: 1px solid rgba(255,255,255,.8); box-shadow: 0 8px 30px -18px rgba(11,30,69,.35); }
   .nav.nav-glass .nav-inner { height: 60px; }
@@ -251,7 +251,7 @@
   @media (min-width: 901px) {
     section.hero { padding: 40px 0 40px !important; overflow: visible !important; }
     .hero h1.h-display { font-size: clamp(34px, 3.6vw, 54px) !important; margin-bottom: 14px !important; }
-    .hero .lede { max-width: 600px !important; font-size: 17px !important; margin: 0 auto 22px !important; }
+    .hero .lede { max-width: 640px !important; font-size: 17px !important; margin: 0 auto 22px !important; text-wrap: balance; }
     .stage-box { position: relative; margin-top: 36px; }
     .stage-pin { position: relative; display: flex; justify-content: center; }
     .stage-box .stage { width: 1160px; height: 620px; max-width: none; margin: 0 !important; transform-origin: top center; flex: none; }
@@ -264,7 +264,6 @@
   .stage-box { margin-top: 48px !important; }
   .stage-box::before { content: ''; position: absolute; left: 8%; right: 8%; top: 8%; bottom: -6%; background: radial-gradient(50% 60% at 30% 50%, rgba(24,72,212,.22), transparent 70%), radial-gradient(45% 55% at 75% 50%, rgba(0,184,64,.14), transparent 70%); filter: blur(40px); z-index: 0; pointer-events: none; }
   .stage-pin { z-index: 1; }
-  body { background-size: 100% 1500px !important; }
   @media (prefers-reduced-motion: reduce) { .stage * { transition: none !important; animation: none !important; } }
   @media print { .sheetwin { display: none; } .appwin .hi, .appwin .t, .appwin .wk, .float { opacity: 1 !important; transform: none !important; } }
 
@@ -675,7 +674,7 @@
 <section class="hero">
   <div class="wrap" data-screen-label="Hero">
     <h1 class="h-display">Turn your <br><span class="hw">spreadsheets</span> into <br>your own software.</h1>
-    <p class="lede">Bespoke operational software for South African SMEs. We turn the spreadsheets your business runs on into clean, custom apps, so everyone from the CEO to frontline staff gets the information they need, on any device.</p>
+    <p class="lede">Whether your business runs on Excel, WhatsApp groups, paper or five systems that don't talk to each other, we pull it into one place built around how you work. Bespoke software for South African SMEs.</p>
     <div class="hero-ctas">
       <a href="#contact" class="btn btn-primary">
         Send us your spreadsheet
