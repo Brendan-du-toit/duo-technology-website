@@ -136,7 +136,7 @@
     .side, .week, .float, .sh-ribbon span:not(.fx) { display: none; }
     .main { padding: 16px; }
     .t .tm, .t .av { display: none; }
-    .sh-grid { grid-template-columns: 26px repeat(5, minmax(0,1fr)); font-size: 10px; } .c { padding: 0 5px; }
+    .sh-grid { grid-template-columns: 20px 1.6fr 1fr .6fr .9fr 1fr .7fr .7fr .7fr; font-size: 8.5px; } .c { padding: 0 3px; } .c.rn, .c.ch { font-size: 8px; }
   }
   .hero .hw { color: var(--blue); }
   .stage .t .av { display: none; }
@@ -204,6 +204,11 @@
     .kp .wk { padding: 10px 12px; } .kp .wk b { font-size: 18px; } .kp .wk em { display: none; }
     .cols { grid-template-columns: minmax(0,1fr); }
   }
+  /* one continuous gradient from the very top, glass nav on top of it */
+  body { background: radial-gradient(60% 40% at 18% 8%, rgba(24,72,212,.10), transparent 70%), radial-gradient(50% 35% at 85% 10%, rgba(0,184,64,.08), transparent 70%), linear-gradient(180deg, #EEF3FD 0%, #F6F9FE 640px, #fff 1000px) no-repeat, #fff !important; background-size: 100% 1100px !important; }
+  .hero::before { display: none !important; }
+  .nav.nav-glass { position: sticky; top: 12px; margin: 12px 16px 0; padding: 0; border-radius: 18px; background: rgba(255,255,255,.7); backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px); border: 1px solid rgba(255,255,255,.8); box-shadow: 0 8px 30px -18px rgba(11,30,69,.35); }
+  .nav.nav-glass .nav-inner { height: 60px; }
   /* site-wide scale-down: smaller headings, text and spacing */
   .h2 { font-size: clamp(28px, 3vw, 40px) !important; }
   .lede { font-size: clamp(16px, 1.2vw, 18px) !important; }
@@ -606,7 +611,7 @@
 <body>
 
 <!-- ────────── NAV ────────── -->
-<nav class="nav" style="border-radius: 18px; margin: 15px; background-color: rgb(245, 246, 248); padding: 0px">
+<nav class="nav nav-glass">
   <div class="wrap nav-inner">
     <a href="index.html" class="nav-logo" aria-label="Duo Technology Studio — home">
       <img src="assets/logo-full.svg" alt="Duo Technology Studio">
