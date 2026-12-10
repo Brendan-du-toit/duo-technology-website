@@ -204,8 +204,13 @@
     .kp .wk { padding: 10px 12px; } .kp .wk b { font-size: 18px; } .kp .wk em { display: none; }
     .cols { grid-template-columns: minmax(0,1fr); }
   }
+  /* laptops with Windows display scaling (125-150%) see a ~1280x600 screen: scale the whole page down */
+  @media (min-width: 901px) and (max-width: 1600px) { html { zoom: .82; } :root { --max: 1240px; } }
+  @media (min-width: 901px) and (max-width: 1600px) and (max-height: 700px) { html { zoom: .76; } }
+  html { background-color: #0B1E45; }
+  .work-cover { height: 190px !important; min-height: 0 !important; aspect-ratio: auto !important; }
   /* one continuous gradient from the very top, glass nav on top of it */
-  body { background: radial-gradient(60% 40% at 18% 8%, rgba(24,72,212,.10), transparent 70%), radial-gradient(50% 35% at 85% 10%, rgba(0,184,64,.08), transparent 70%), linear-gradient(180deg, #EEF3FD 0%, #F6F9FE 640px, #fff 1000px) no-repeat, #fff !important; background-size: 100% 1100px !important; }
+  body { background: radial-gradient(60% 40% at 18% 8%, rgba(24,72,212,.10), transparent 70%), radial-gradient(50% 35% at 85% 10%, rgba(0,184,64,.08), transparent 70%), linear-gradient(180deg, #EEF3FD 0%, #F6F9FE 640px, #fff 1000px) no-repeat, #fff !important; background-size: 100% 1100px !important; background-repeat: no-repeat !important; }
   .hero::before { display: none !important; }
   .nav.nav-glass { position: sticky; top: 12px; margin: 12px 16px 0; padding: 0; border-radius: 18px; background: rgba(255,255,255,.7); backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px); border: 1px solid rgba(255,255,255,.8); box-shadow: 0 8px 30px -18px rgba(11,30,69,.35); }
   .nav.nav-glass .nav-inner { height: 60px; }
