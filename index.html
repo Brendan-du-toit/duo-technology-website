@@ -247,17 +247,17 @@
   .rot-inline .rotator-word { right: auto; text-align: left; }
   .rot-inline { transition: width .45s cubic-bezier(.22,1,.36,1); }
   .stage { margin-top: 56px !important; }
-  /* ── Laptop/desktop: headline left, product right, both on the first screen ── */
+  /* ── Laptop/desktop: the screen pins while scrolling turns the sheet into the app ── */
   @media (min-width: 901px) {
-    section.hero { padding: 40px 0 70px !important; }
-    .hero > .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); grid-template-rows: auto auto auto; column-gap: 56px; align-items: center; text-align: left; max-width: 1320px; }
-    .hero h1.h-display { grid-column: 1; grid-row: 1; align-self: end; margin: 0 0 18px !important; font-size: clamp(36px, 3.5vw, 54px) !important; max-width: none !important; text-wrap: balance; }
-    .hero h1.h-display br { display: none; }
-    .hero .lede { grid-column: 1; grid-row: 2; margin: 0 0 26px !important; max-width: 470px !important; font-size: 17px !important; }
-    .hero .hero-ctas { grid-column: 1; grid-row: 3; align-self: start; justify-content: flex-start; }
-    .stage-box { grid-column: 2; grid-row: 1 / span 3; position: relative; }
-    .stage-box .stage { width: 1160px; height: 620px; max-width: none; margin: 0 !important; transform-origin: top left; }
-    .stage-box .band { left: -60px !important; right: -60px; width: auto !important; transform: none !important; top: -60px !important; bottom: -60px !important; border-radius: 48px !important; }
+    section.hero { padding: 40px 0 40px !important; overflow: visible !important; }
+    .hero h1.h-display { font-size: clamp(34px, 3.6vw, 54px) !important; margin-bottom: 14px !important; }
+    .hero .lede { max-width: 600px !important; font-size: 17px !important; margin: 0 auto 22px !important; }
+    .stage-box { position: relative; margin-top: 36px; }
+    .stage-pin { position: sticky; top: 84px; display: flex; justify-content: center; }
+    .stage-box .stage { width: 1160px; height: 620px; max-width: none; margin: 0 !important; transform-origin: top center; flex: none; }
+    .stage-box .band { left: -48px !important; right: -48px; width: auto !important; transform: none !important; top: -44px !important; bottom: -44px !important; border-radius: 40px !important; }
+    .stage.scrolly * { transition: none !important; animation: none !important; }
+    .scroll-hint { position: absolute; left: 50%; bottom: -36px; transform: translateX(-50%); font-size: 13px; color: var(--muted); font-weight: 500; white-space: nowrap; }
   }
   @media (prefers-reduced-motion: reduce) { .stage * { transition: none !important; animation: none !important; } }
   @media print { .sheetwin { display: none; } .appwin .hi, .appwin .t, .appwin .wk, .float { opacity: 1 !important; transform: none !important; } }
@@ -676,7 +676,7 @@
         <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </a>
     </div>
-    <div class="stage-box"><div class="stage" id="demo" aria-hidden="true">
+    <div class="stage-box"><div class="stage-pin"><div class="stage" id="demo" aria-hidden="true">
       <div class="band"></div>
       <div class="win sheetwin">
         <div class="bar"><i></i><i></i><i></i><span class="url">Stock_Money_FINAL_v7 (2).xlsx</span></div>
@@ -726,7 +726,7 @@
         <span class="cap">Sent to your phone every evening</span>
       </div>
     </div>
-    </div>
+    </div></div>
   </div>
 </section>
 
@@ -1371,7 +1371,7 @@
     var st = document.getElementById('demo');
     if (!st) return;
     var on = false;
-    function cycle() { on = !on; st.classList.toggle('done', on); setTimeout(cycle, on ? 7000 : 3200); }
+    function cycle() { if (window.__duoScrolly) return; on = !on; st.classList.toggle('done', on); setTimeout(cycle, on ? 7000 : 3200); }
     function go() { setTimeout(cycle, 2200); }
     if (!('IntersectionObserver' in window)) return go();
     var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { go(); io.disconnect(); } }, { threshold: 0.35 });
@@ -1379,19 +1379,58 @@
   })();
 </script>
 <script>
-  /* ── Scale the product stage to fit its column on laptops ──── */
+  /* ── Desktop: pin the screen and let scrolling turn the sheet into the app ── */
   (function () {
-    var box = document.querySelector('.stage-box'), st = document.getElementById('demo');
+    var box = document.querySelector('.stage-box'), pin = document.querySelector('.stage-pin'), st = document.getElementById('demo');
     if (!box || !st) return;
     var mq = window.matchMedia('(min-width: 901px)');
-    function fit() {
-      if (!mq.matches) { st.style.transform = ''; box.style.height = ''; return; }
-      var k = box.clientWidth / 1160;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var cells = Array.prototype.slice.call(st.querySelectorAll('.sheetwin .c'));
+    var sheet = st.querySelector('.sheetwin');
+    var parts = Array.prototype.slice.call(st.querySelectorAll('.appwin .hi, .appwin .kp .wk, .appwin .tbox, .appwin .t, .appwin .week .wk, .float'));
+    var app = st.querySelector('.appwin');
+    var k = 1, active = false;
+    function cl(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+    function zoom() { return parseFloat(getComputedStyle(document.documentElement).zoom) || 1; }
+    function layout() {
+      active = mq.matches && !reduce;
+      window.__duoScrolly = active;
+      if (!mq.matches) { st.style.transform = ''; box.style.height = ''; pin.style.height = ''; st.classList.remove('scrolly'); return; }
+      var vh = window.innerHeight / zoom();
+      var availH = vh - 84 - 70;
+      k = Math.min(box.clientWidth / 1160 * 0.92, availH / 620, 1);
       st.style.transform = 'scale(' + k.toFixed(4) + ')';
-      box.style.height = Math.round(620 * k) + 'px';
+      var h = Math.round(620 * k);
+      pin.style.height = h + 'px';
+      st.style.marginBottom = (h - 620) + 'px';
+      box.style.height = active ? (h + Math.round(vh * 0.9)) + 'px' : h + 'px';
+      if (active) { st.classList.add('scrolly'); st.classList.remove('done'); }
+      update();
     }
-    fit(); window.addEventListener('resize', fit);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    function update() {
+      if (!active) return;
+      var br = box.getBoundingClientRect(), pr = pin.getBoundingClientRect();
+      var span = br.height - pr.height;
+      var p = span > 0 ? cl((pr.top - br.top) / span) : 0;
+      cells.forEach(function (c, i) {
+        var d = parseFloat(c.style.getPropertyValue('--d')) || 0;
+        var t = cl(p * 2.4 - d * 0.045);
+        c.style.opacity = 1 - t;
+        c.style.transform = 'translateY(' + (-12 * t) + 'px) scale(' + (1 - 0.15 * t) + ')';
+      });
+      var sv = 1 - cl((p - 0.42) * 5);
+      sheet.style.opacity = sv; sheet.style.visibility = sv <= 0 ? 'hidden' : 'visible';
+      app.style.opacity = 1; app.style.transform = 'none';
+      parts.forEach(function (el, i) {
+        var t = cl((p - 0.45 - i * 0.02) * 6);
+        el.style.opacity = t;
+        el.style.transform = 'translateY(' + (10 * (1 - t)) + 'px)';
+      });
+    }
+    layout();
+    window.addEventListener('resize', layout);
+    window.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
   })();
 </script>
 </body>
