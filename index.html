@@ -240,6 +240,13 @@
   .stage { margin-top: 84px !important; }
   [data-scroll-device], [data-scroll-head] { transform: none !important; }
   .scroll-stage { height: auto !important; min-height: 0 !important; padding-top: 110px !important; padding-bottom: 20px !important; }
+  /* smaller headline, one-line rotating subline */
+  .hero h1.h-display { font-size: clamp(34px, 3.6vw, 52px) !important; }
+  .hero .lede.sub-rot { font-size: clamp(17px, 1.5vw, 21px) !important; max-width: none !important; color: var(--ink-2); font-weight: 500; }
+  .rot-inline { display: inline-block !important; vertical-align: -0.24em; height: 1.35em !important; width: 6.2em; text-align: left; font-weight: 700 !important; }
+  .rot-inline .rotator-word { right: auto; text-align: left; }
+  .rot-inline { transition: width .45s cubic-bezier(.22,1,.36,1); }
+  .stage { margin-top: 56px !important; }
   @media (prefers-reduced-motion: reduce) { .stage * { transition: none !important; animation: none !important; } }
   @media print { .sheetwin { display: none; } .appwin .hi, .appwin .t, .appwin .wk, .float { opacity: 1 !important; transform: none !important; } }
 
@@ -650,7 +657,7 @@
 <section class="hero">
   <div class="wrap" data-screen-label="Hero">
     <h1 class="h-display">Turn your <br><span class="hw">spreadsheets</span> into <br>your own software.</h1>
-    <p class="lede">Bespoke operational software for South African SMEs. Clean, custom apps that give your whole team the right information, on any device.</p>
+    <p class="lede sub-rot">Bespoke<span class="sr-only"> operational</span> <span class="rotator rot-inline" aria-hidden="true" data-rotator><span class="rotator-word is-active">operational</span><span class="rotator-word">reporting</span><span class="rotator-word">data</span></span> software for South African SMEs.</p>
     <div class="hero-ctas">
       <a href="#contact" class="btn btn-primary">
         Send us your spreadsheet
@@ -734,7 +741,7 @@
               </div>
               <div class="db-field">
                 <span class="lbl">Budget</span>
-                <span class="db-select wide">Project Lando</span>
+                <span class="db-select wide">Main operations</span>
               </div>
               <span class="db-import">Last import: 17 Feb 2026</span>
             </div>
@@ -743,22 +750,22 @@
               <div class="db-kpis">
                 <div class="kpi primary">
                   <div class="k-lbl">Total budget</div>
-                  <div class="k-val">R 42 021 318,92</div>
+                  <div class="k-val">R 15 547 888,00</div>
                   <div class="k-sub">Annual · 24% used</div>
                 </div>
                 <div class="kpi green">
                   <div class="k-lbl">YTD actual expenses</div>
-                  <div class="k-val">R 9 981 100,22</div>
-                  <div class="k-sub">vs R 10 724 184,81 budget</div>
+                  <div class="k-val">R 3 693 007,08</div>
+                  <div class="k-sub">vs R 3 967 948,38 budget</div>
                 </div>
                 <div class="kpi green">
                   <div class="k-lbl">YTD actual income</div>
-                  <div class="k-val">R 11 311 946,25</div>
-                  <div class="k-sub">vs R 10 514 529,56 budget</div>
+                  <div class="k-val">R 4 185 420,11</div>
+                  <div class="k-sub">vs R 3 890 375,94 budget</div>
                 </div>
                 <div class="kpi green">
                   <div class="k-lbl">Variance</div>
-                  <div class="k-val">+R 743 084,59</div>
+                  <div class="k-val">+R 274 941,30</div>
                   <div class="k-sub">+6,9% vs YTD budget</div>
                 </div>
               </div>
@@ -777,14 +784,14 @@
                       <tr><th>Section</th><th>YTD Budget</th><th>YTD Actual</th><th>Variance</th></tr>
                     </thead>
                     <tbody>
-                      <tr class="group"><td>Income</td><td>R 10 514 529,56</td><td>R 11 311 946,25</td><td>+R 797 416,69</td></tr>
-                      <tr><td>Diverse Income</td><td>R 9 693 016,23</td><td class="num">R 11 217 587,70</td><td class="pos">+R 1 524 571,47</td></tr>
-                      <tr><td>Rental Income</td><td>R 151 563,30</td><td class="num">R 143 847,31</td><td class="neg">-R 7 715,99</td></tr>
-                      <tr><td>Other Income</td><td>R 510 650,00</td><td class="num">-R 213 687,35</td><td class="neg">-R 724 337,35</td></tr>
-                      <tr class="group"><td>Expenses</td><td>R 10 724 184,81</td><td>R 9 981 100,22</td><td>+R 743 084,59</td></tr>
-                      <tr><td>Subscriptions</td><td>R 240 145,47</td><td class="num">R 222 964,51</td><td class="pos">+R 17 180,96</td></tr>
-                      <tr><td>Capital</td><td>R 552 749,97</td><td class="num">R 64 288,41</td><td class="pos">+R 488 461,56</td></tr>
-                      <tr><td>Specific Events</td><td>R 287 074,65</td><td class="num">R 6 295 336,98</td><td class="neg">-R 6 008 262,33</td></tr>
+                      <tr class="group"><td>Income</td><td>R 3 890 375,94</td><td>R 4 185 420,11</td><td>+R 295 044,18</td></tr>
+                      <tr><td>Diverse Income</td><td>R 3 586 416,01</td><td class="num">R 4 150 507,45</td><td class="pos">+R 564 091,44</td></tr>
+                      <tr><td>Rental Income</td><td>R 56 078,42</td><td class="num">R 53 223,50</td><td class="neg">-R 2 854,92</td></tr>
+                      <tr><td>Other Income</td><td>R 188 940,50</td><td class="num">-R 79 064,32</td><td class="neg">-R 268 004,82</td></tr>
+                      <tr class="group"><td>Expenses</td><td>R 3 967 948,38</td><td>R 3 693 007,08</td><td>+R 274 941,30</td></tr>
+                      <tr><td>Subscriptions</td><td>R 88 853,82</td><td class="num">R 82 496,87</td><td class="pos">+R 6 356,96</td></tr>
+                      <tr><td>Capital</td><td>R 204 517,49</td><td class="num">R 23 786,71</td><td class="pos">+R 180 730,78</td></tr>
+                      <tr><td>Events</td><td>R 106 217,62</td><td class="num">R 2 329 274,68</td><td class="neg">-R 2 223 057,06</td></tr>
                     </tbody>
                   </table>
                 </div>
@@ -800,29 +807,29 @@
                   <div class="risk-list">
                     <div class="risk">
                       <div class="risk-top">
-                        <span class="risk-name">Specific Events</span>
-                        <span class="risk-fig"><span class="pct">548% of annual budget</span><br><span class="over">+R 6 008 262,33 over YTD</span></span>
+                        <span class="risk-name">Events</span>
+                        <span class="risk-fig"><span class="pct">548% of annual budget</span><br><span class="over">+R 2 223 057,06 over YTD</span></span>
                       </div>
                       <div class="risk-bar"><span style="width:100%; background:#DC3A2A"></span></div>
                     </div>
                     <div class="risk">
                       <div class="risk-top">
-                        <span class="risk-name">Memberships</span>
-                        <span class="risk-fig"><span class="pct">79% of annual budget</span><br><span class="over">+R 20 580,13 over YTD</span></span>
+                        <span class="risk-name">Fleet</span>
+                        <span class="risk-fig"><span class="pct">79% of annual budget</span><br><span class="over">+R 7 614,65 over YTD</span></span>
                       </div>
                       <div class="risk-bar"><span style="width:79%; background:#DC3A2A"></span></div>
                     </div>
                     <div class="risk">
                       <div class="risk-top">
                         <span class="risk-name">Printing and Stationary</span>
-                        <span class="risk-fig"><span class="pct" style="color:#C99500">50% of annual budget</span><br><span class="over" style="color:#C99500">+R 120 873,13 over YTD</span></span>
+                        <span class="risk-fig"><span class="pct" style="color:#C99500">50% of annual budget</span><br><span class="over" style="color:#C99500">+R 44 723,06 over YTD</span></span>
                       </div>
                       <div class="risk-bar"><span style="width:50%; background:#F2C94C"></span></div>
                     </div>
                     <div class="risk">
                       <div class="risk-top">
                         <span class="risk-name">Marketing and Communication</span>
-                        <span class="risk-fig"><span class="pct" style="color:#1848D4">34% of annual budget</span><br><span class="over" style="color:#1848D4">+R 63 788,86 over YTD</span></span>
+                        <span class="risk-fig"><span class="pct" style="color:#1848D4">34% of annual budget</span><br><span class="over" style="color:#1848D4">+R 23 601,88 over YTD</span></span>
                       </div>
                       <div class="risk-bar"><span style="width:34%; background:#1848D4"></span></div>
                     </div>
@@ -1183,8 +1190,10 @@
         if (idx === n) w.classList.add('is-active');
         else if (idx < n) w.classList.add('is-past');
       });
+      if (rotator.classList.contains('rot-inline')) rotator.style.width = (words[n].offsetWidth + 2) + 'px';
     }
     show(0);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { show(i); });
     setInterval(function () { i = (i + 1) % words.length; show(i); }, 2000);
   })();
 
