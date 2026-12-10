@@ -159,7 +159,7 @@
   section.hero { overflow-x: clip; padding-bottom: 90px; }
   .stage { max-width: 1240px; height: 640px; margin-top: 56px; }
   .stage .win { inset: 0; }
-  .band { position: absolute; left: 50%; width: 300vw; transform: translateX(-50%); top: 70px; bottom: -70px; z-index: 0; border-radius: 0;
+  .band { position: absolute; left: 50%; width: calc(100vw / var(--z) - 32px); transform: translateX(-50%); top: -40px; bottom: -64px; z-index: 0; border-radius: 28px; box-shadow: inset 0 1px 0 rgba(255,255,255,.12), inset 0 0 0 1px rgba(255,255,255,.06), 0 30px 80px -40px rgba(11,30,69,.5);
     background: radial-gradient(60% 70% at 50% 0%, #17306B 0%, transparent 70%), linear-gradient(180deg, #0F2657 0%, #0B1E45 100%); }
   .sheetwin, .appwin { box-shadow: 0 50px 100px -40px rgba(5,15,45,.6), 0 0 0 1px rgba(11,30,69,.08); }
   .ui { grid-template-columns: 210px minmax(0,1fr); }
@@ -206,8 +206,9 @@
     .cols { grid-template-columns: minmax(0,1fr); }
   }
   /* laptops with Windows display scaling (125-150%) see a ~1280x600 screen: scale the whole page down */
-  @media (min-width: 901px) and (max-width: 1600px) { html { zoom: .82; } :root { --max: 1240px; } }
-  @media (min-width: 901px) and (max-width: 1600px) and (max-height: 700px) { html { zoom: .76; } }
+  :root { --z: 1; }
+  @media (min-width: 901px) and (max-width: 1600px) { html { zoom: .82; } :root { --max: 1240px; --z: .82; } }
+  @media (min-width: 901px) and (max-width: 1600px) and (max-height: 700px) { html { zoom: .76; } :root { --z: .76; } }
   html { background-color: #0B1E45; }
   body { display: flow-root; }
   .work-cover { height: 190px !important; min-height: 0 !important; aspect-ratio: auto !important; }
@@ -236,7 +237,7 @@
   section.hero { padding-top: 36px !important; }
   .hero h1.h-display { font-size: clamp(36px, 4.4vw, 62px) !important; max-width: none !important; margin-bottom: 16px !important; line-height: 1.04; }
   .hero .lede { font-size: 17px !important; max-width: 560px !important; margin-bottom: 22px !important; }
-  .stage { margin-top: 40px !important; }
+  .stage { margin-top: 84px !important; }
   @media (prefers-reduced-motion: reduce) { .stage * { transition: none !important; animation: none !important; } }
   @media print { .sheetwin { display: none; } .appwin .hi, .appwin .t, .appwin .wk, .float { opacity: 1 !important; transform: none !important; } }
 
@@ -646,7 +647,7 @@
 <!-- ────────── HERO ────────── -->
 <section class="hero">
   <div class="wrap" data-screen-label="Hero">
-    <h1 class="h-display">Turn your <span class="hw">spreadsheets</span><br>into your own software.</h1>
+    <h1 class="h-display">Turn your <br><span class="hw">spreadsheets</span> into <br>your own software.</h1>
     <p class="lede">Bespoke operational software for South African SMEs. Clean, custom apps that give your whole team the right information, on any device.</p>
     <div class="hero-ctas">
       <a href="#contact" class="btn btn-primary">
@@ -990,9 +991,9 @@
       <p class="ml-text">
         Hi Duo, my name is <input class="blank" name="name" placeholder="your name" required aria-label="Your name">
         and I work at <input class="blank" name="company" placeholder="company name" aria-label="Company name">.
-        Right now we keep track of <input class="blank" name="what" placeholder="stock, budgets, staff..." aria-label="What you keep track of">
+        Right now we <input class="blank wide" name="what" placeholder="do our quotes in Excel and it takes hours" aria-label="What you do right now">
         using
-        <span class="chips" role="group" aria-label="What you use now"><button type="button" class="chip" data-v="Excel">Excel</button><button type="button" class="chip" data-v="Google Sheets">Google Sheets</button><button type="button" class="chip" data-v="paper and WhatsApp">paper &amp; WhatsApp</button><button type="button" class="chip" data-v="an old system">an old system</button></span>.
+        <span class="chips" role="group" aria-label="What you use now"><button type="button" class="chip" data-v="Excel">Excel</button><button type="button" class="chip" data-v="Google Sheets">Google Sheets</button><button type="button" class="chip" data-v="paper and WhatsApp">paper &amp; WhatsApp</button><button type="button" class="chip" data-v="an old system">an old system</button><button type="button" class="chip" data-v="other">something else</button></span><input class="blank other" name="tool" placeholder="what do you use?" aria-label="What else you use" hidden>.
         The part that drives us mad is <input class="blank wide" name="problem" placeholder="the problem" required aria-label="The problem">.
         If we had our own software, we could <input class="blank wide" name="dream" placeholder="what you'd love to do" aria-label="What you would love to do">.
         You can reach me at <input class="blank" name="contact" placeholder="email or number" required aria-label="Email or phone number">.
@@ -1159,7 +1160,7 @@
     var blanks = Array.prototype.slice.call(form.querySelectorAll('.blank'));
     var chips = Array.prototype.slice.call(form.querySelectorAll('.chip'));
     var send = form.querySelector('.hf-send'), hint = form.querySelector('.hf-hint'), fill = document.getElementById('ml-fill');
-    var tool = '', total = blanks.length + 1, was = false;
+    var tool = '', total = blanks.length, was = false;
     var meas = document.createElement('span');
     meas.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;';
     document.body.appendChild(meas);
@@ -1171,7 +1172,7 @@
       el.style.width = Math.min(Math.ceil(meas.offsetWidth * 1.02) + 16, form.clientWidth - 60) + 'px';
     }
     function update() {
-      var n = blanks.filter(function (b) { return b.value.trim(); }).length + (tool ? 1 : 0);
+      var n = blanks.filter(function (b) { return !b.hidden && b.name !== 'tool' && b.value.trim(); }).length + (tool ? 1 : 0);
       blanks.forEach(function (b) { b.classList.toggle('filled', !!b.value.trim()); });
       fill.style.width = (n / total * 100) + '%';
       var ready = !blanks.some(function (b) { return b.required && !b.value.trim(); });
@@ -1188,6 +1189,9 @@
         chips.forEach(function (x) { x.classList.remove('on'); });
         if (on) c.classList.add('on');
         tool = on ? c.getAttribute('data-v') : '';
+        var o = form.elements.tool;
+        o.hidden = tool !== 'other';
+        if (!o.hidden) { size(o); o.focus(); }
         update();
       });
     });
@@ -1202,7 +1206,7 @@
       if (send.disabled) return;
       var v = function (k) { return form.elements[k].value.trim() || '...'; };
       var body = 'Hi Duo, my name is ' + v('name') + ' and I work at ' + v('company') + '.\n\n' +
-        'Right now we keep track of ' + v('what') + ' using ' + (tool || '...') + '.\n\n' +
+        'Right now we ' + v('what') + ', using ' + (tool === 'other' ? v('tool') : (tool || '...')) + '.\n\n' +
         'The part that drives us mad is ' + v('problem') + '.\n\n' +
         'If we had our own software, we could ' + v('dream') + '.\n\n' +
         'You can reach me at ' + v('contact') + '.';
