@@ -204,6 +204,22 @@
     .kp .wk { padding: 10px 12px; } .kp .wk b { font-size: 18px; } .kp .wk em { display: none; }
     .cols { grid-template-columns: minmax(0,1fr); }
   }
+  /* site-wide scale-down: smaller headings, text and spacing */
+  .h2 { font-size: clamp(28px, 3vw, 40px) !important; }
+  .lede { font-size: clamp(16px, 1.2vw, 18px) !important; }
+  .h3 { font-size: 19px; }
+  .services, .eco, .studio-sec, .work { padding-top: 80px !important; padding-bottom: 80px !important; }
+  .section-head, .studio-head { margin-bottom: 36px !important; }
+  section.closing { padding-top: 64px !important; padding-bottom: 56px !important; }
+  .closing h2 { margin-bottom: 12px !important; }
+  .closing .lede { margin-bottom: 26px !important; }
+  .ml-wrap { max-width: 820px !important; }
+  .madlib { padding: 22px 30px 20px !important; }
+  .ml-text { font-size: 18px !important; line-height: 2.05 !important; }
+  .chip { font-size: 13.5px !important; padding: 8px 12px !important; }
+  .ml-progress { margin-bottom: 14px !important; }
+  .ml-foot { margin-top: 14px !important; padding-top: 16px !important; }
+  .ml-alt { margin-top: 18px !important; font-size: 14px !important; }
   /* compact hero so the app shows on the first screen */
   section.hero { padding-top: 36px !important; }
   .hero h1.h-display { font-size: clamp(36px, 4.4vw, 62px) !important; max-width: 22ch !important; margin-bottom: 16px !important; line-height: 1.04; }
