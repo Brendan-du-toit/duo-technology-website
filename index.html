@@ -285,6 +285,16 @@
   .work-item:hover .cover-logo { filter: none; opacity: 1; }
   /* rotating word sits on its own line in the headline */
   .hero h1 .rotator { height: 1.12em; }
+  /* work cards: three across, smaller */
+  @media (min-width: 901px) {
+    .work-list { grid-template-columns: repeat(3, minmax(0,1fr)) !important; gap: 18px !important; }
+    .work-cover { height: 130px !important; }
+    .cover-logo { max-height: 30px; max-width: 70%; }
+    .cover-logo.sq { max-height: 64px; }
+    .work-meta { padding: 18px 20px 20px !important; }
+    .work-meta .h3 { font-size: 17px !important; }
+    .work-meta p { font-size: 13.5px !important; }
+  }
   @media (prefers-reduced-motion: reduce) { .stage * { transition: none !important; animation: none !important; } }
   @media print { .sheetwin { display: none; } .appwin .hi, .appwin .t, .appwin .wk, .float { opacity: 1 !important; transform: none !important; } }
 
@@ -1143,7 +1153,7 @@
           <img class="cover-logo sq" src="assets/logo-athlenote.png" alt="Athlenote">
         </div>
         <div class="work-meta">
-          <div class="tag progress">In progress</div>
+          <div class="tag">Live · 2026</div>
           <h3 class="h3">Athlenote</h3>
           <p>A bespoke mental-performance journal tailored for competitive athletes.</p>
           <div class="visit">Visit product →</div>
