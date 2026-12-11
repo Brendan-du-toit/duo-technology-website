@@ -276,10 +276,13 @@
   /* Carl's quote */
   .pull { margin: 28px 0 0; padding: 4px 0 4px 20px; border-left: 3px solid var(--blue); font-size: 18px; line-height: 1.55; font-weight: 600; color: var(--navy); }
   .pull cite { display: block; margin-top: 10px; font-size: 14px; font-style: normal; font-weight: 500; color: var(--muted); }
-  /* client logo: greyed out until hover */
-  .cover-logo { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); width: 120px; height: 120px; object-fit: contain; filter: grayscale(1) brightness(1.6) contrast(.9); opacity: .85; transition: filter .3s, opacity .3s; }
+  /* client logos: light covers, logos greyed out until hover */
+  .work-cover.cover-laureate, .work-cover.cover-prop, .work-cover.cover-athlenote { position: relative; background: #F1F3F6 !important; transition: background .3s; }
+  .work-item:hover .work-cover { background: #fff !important; }
+  .work-cover .label { color: var(--muted) !important; }
+  .cover-logo { position: absolute; left: 50%; top: 55%; transform: translate(-50%, -50%); max-width: 62%; max-height: 44px; object-fit: contain; filter: grayscale(1); opacity: .55; transition: filter .3s, opacity .3s; }
+  .cover-logo.sq { max-height: 92px; }
   .work-item:hover .cover-logo { filter: none; opacity: 1; }
-  .work-cover.cover-athlenote { position: relative; }
   /* rotating word sits on its own line in the headline */
   .hero h1 .rotator { height: 1.12em; }
   @media (prefers-reduced-motion: reduce) { .stage * { transition: none !important; animation: none !important; } }
@@ -1111,7 +1114,7 @@
       <a class="work-item" href="https://www.synergyschools.co.za/" target="_blank" rel="noopener">
         <div class="work-cover cover-laureate">
           <div class="label">Client work</div>
-          <div class="mark">Synergy</div>
+          <img class="cover-logo" src="assets/logo-synergy.png" alt="Synergy">
         </div>
         <div class="work-meta">
           <div class="tag">Live · 2025</div>
@@ -1124,7 +1127,7 @@
       <a class="work-item" href="https://www.propcentre.com/" target="_blank" rel="noopener">
         <div class="work-cover cover-prop">
           <div class="label">Client work</div>
-          <div class="mark">PropCentre</div>
+          <img class="cover-logo" src="assets/logo-propcentre.png" alt="PropCentre">
         </div>
         <div class="work-meta">
           <div class="tag">Live · 2025</div>
@@ -1137,7 +1140,7 @@
       <a class="work-item" href="https://athlenote.com/" target="_blank" rel="noopener">
         <div class="work-cover cover-athlenote">
           <div class="label">In-house product</div>
-          <img class="cover-logo" src="assets/athlenote-logo.svg" alt="Athlenote logo">
+          <img class="cover-logo sq" src="assets/logo-athlenote.png" alt="Athlenote">
         </div>
         <div class="work-meta">
           <div class="tag progress">In progress</div>
