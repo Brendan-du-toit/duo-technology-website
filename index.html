@@ -273,6 +273,15 @@
   .hero { position: relative; isolation: isolate; }
   @media (max-width: 900px) { .hero .sky { bottom: 260px; border-radius: 0 0 26px 26px; } }
   .stage-pin { z-index: 1; }
+  /* Carl's quote */
+  .pull { margin: 28px 0 0; padding: 4px 0 4px 20px; border-left: 3px solid var(--blue); font-size: 18px; line-height: 1.55; font-weight: 600; color: var(--navy); }
+  .pull cite { display: block; margin-top: 10px; font-size: 14px; font-style: normal; font-weight: 500; color: var(--muted); }
+  /* client logo: greyed out until hover */
+  .cover-logo { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); width: 120px; height: 120px; object-fit: contain; filter: grayscale(1) brightness(1.6) contrast(.9); opacity: .85; transition: filter .3s, opacity .3s; }
+  .work-item:hover .cover-logo { filter: none; opacity: 1; }
+  .work-cover.cover-athlenote { position: relative; }
+  /* rotating word sits on its own line in the headline */
+  .hero h1 .rotator { height: 1.12em; }
   @media (prefers-reduced-motion: reduce) { .stage * { transition: none !important; animation: none !important; } }
   @media print { .sheetwin { display: none; } .appwin .hi, .appwin .t, .appwin .wk, .float { opacity: 1 !important; transform: none !important; } }
 
@@ -683,11 +692,11 @@
 <section class="hero">
   <div class="sky" aria-hidden="true"></div>
   <div class="wrap" data-screen-label="Hero">
-    <h1 class="h-display">Turn your <br><span class="hw">spreadsheets</span> into <br>your own software.</h1>
-    <p class="lede">Whether your business runs on Excel, WhatsApp groups, paper or five systems that don't talk to each other, we pull it into one place built around how you work. Bespoke software for South African SMEs.</p>
+    <h1 class="h-display">Turn your<span class="sr-only"> spreadsheets, paperwork, admin and email chains</span> <span class="rotator" aria-hidden="true" data-rotator><span class="rotator-word is-active">spreadsheets</span><span class="rotator-word">paperwork</span><span class="rotator-word">admin</span><span class="rotator-word">email chains</span></span> into your own software.</h1>
+    <p class="lede">Whether your business runs on Excel, WhatsApp groups, paper or five systems that don't talk to each other, we pull it into one place built around how you work. Custom software for South African SMEs, without needing your own dev team.</p>
     <div class="hero-ctas">
       <a href="#contact" class="btn btn-primary">
-        Send us your spreadsheet
+        Tell us how you work
         <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </a>
     </div>
@@ -907,7 +916,7 @@
 
       <div class="eco-intro">
         <div class="eyebrow dot-blue">The Duo ecosystem</div>
-        <h2 class="h2">The right data, to the right person, <span class="dim">on any device.</span></h2>
+        <h2 class="h2">Everyone sees what they need, <span class="dim">on any device.</span></h2>
         <p class="lede">Our flexibility is our core advantage. We focus heavily on strict user management so everyone sees exactly what they need to, and absolutely nothing they don't.</p>
       </div>
 
@@ -1052,6 +1061,7 @@
       <div class="studio-copy">
         <p>Founded by two Industrial Engineers from Stellenbosch University, we are <strong>problem solvers at our core</strong>. We bridge the gap between complex business processes and clean technical execution, solving data and operational efficiency challenges with purpose-built software.</p>
         <p>You work directly with the engineers building your software — no account managers, no handoffs, no off-the-shelf compromises. Because we understand both the operational problem and the code behind it, what we ship fits the way your business actually runs.</p>
+        <blockquote class="pull">“Nobody deliberately settles for systems that don't quite work. But once you notice their flaws, keeping them is a choice, and rarely a cheap one.”<cite>Carl Laubscher</cite></blockquote>
       </div>
       <div class="founders">
         <div class="founder">
@@ -1127,7 +1137,7 @@
       <a class="work-item" href="https://athlenote.com/" target="_blank" rel="noopener">
         <div class="work-cover cover-athlenote">
           <div class="label">In-house product</div>
-          <div class="mark">Athlenote</div>
+          <img class="cover-logo" src="assets/athlenote-logo.svg" alt="Athlenote logo">
         </div>
         <div class="work-meta">
           <div class="tag progress">In progress</div>
@@ -1145,7 +1155,7 @@
 <section class="closing" id="contact">
   <div class="wrap-narrow">
     <h2 class="h2">Send us your project.</h2>
-    <p class="lede">Tell us a bit about your business and attach the spreadsheet. We reply within two working days.</p>
+    <p class="lede">Tell us a bit about your business and how you run it today. We reply within two working days.</p>
   </div>
   <div class="wrap ml-wrap">
     <form class="madlib" id="top-form" novalidate>
@@ -1161,7 +1171,7 @@
         You can reach me at <input class="blank" name="contact" placeholder="email or number" required aria-label="Email or phone number">.
       </p>
       <div class="ml-foot">
-        <label class="att"><svg class="pc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.234 20.252 21 12.3" /> <path d="m16 6-8.414 8.586a2 2 0 0 0 0 2.828 2 2 0 0 0 2.828 0l8.414-8.586a4 4 0 0 0 0-5.656 4 4 0 0 0-5.656 0l-8.415 8.585a6 6 0 1 0 8.486 8.486" /></svg><span class="att-t">Attach your spreadsheet</span><input type="file" name="file" accept=".xlsx,.xls,.csv,.ods,.numbers" hidden></label>
+        <label class="att"><svg class="pc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.234 20.252 21 12.3" /> <path d="m16 6-8.414 8.586a2 2 0 0 0 0 2.828 2 2 0 0 0 2.828 0l8.414-8.586a4 4 0 0 0 0-5.656 4 4 0 0 0-5.656 0l-8.415 8.585a6 6 0 1 0 8.486 8.486" /></svg><span class="att-t">Attach a file (optional)</span><input type="file" name="file" accept=".xlsx,.xls,.csv,.ods,.numbers" hidden></label>
         <p class="ml-hint hf-hint"></p>
         <button type="submit" class="btn btn-primary ml-send hf-send" disabled>Turn this into software <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
       </div>
@@ -1363,7 +1373,7 @@
     fi.addEventListener('change', function () {
       fname = fi.files && fi.files[0] ? fi.files[0].name : '';
       att.classList.toggle('has', !!fname);
-      att.querySelector('.att-t').textContent = fname || 'Attach your spreadsheet';
+      att.querySelector('.att-t').textContent = fname || 'Attach a file (optional)';
     });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -1375,7 +1385,7 @@
         'If we had our own software, we could ' + v('dream') + '.\n\n' +
         'You can reach me at ' + v('contact') + '.';
       window.location.href = 'mailto:hello@duotechnology.co.za?subject=' + encodeURIComponent('New project: ' + (form.elements.company.value.trim() || form.elements.name.value.trim())) + '&body=' + encodeURIComponent(body);
-      hint.innerHTML = '<b style="color:var(--green-dark)">Your email app should be open now.</b> ' + (fname ? 'Attach ' + fname.replace(/[<>&"]/g, '') + ' and hit send.' : 'Attach your spreadsheet and hit send.');
+      hint.innerHTML = '<b style="color:var(--green-dark)">Your email app should be open now.</b> ' + (fname ? 'Attach ' + fname.replace(/[<>&"]/g, '') + ' and hit send.' : 'Hit send. Attach a file first if you have one.');
     });
     update();
   })();
