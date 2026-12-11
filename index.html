@@ -295,6 +295,13 @@
     .work-meta .h3 { font-size: 17px !important; }
     .work-meta p { font-size: 13.5px !important; }
   }
+  /* LinkedIn links */
+  .li { width: 15px; height: 15px; flex: none; }
+  .li-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 13px; font-weight: 600; color: #0A66C2; }
+  .li-link:hover { text-decoration: underline; }
+  .founder-head > div:last-child { display: flex; flex-direction: column; align-items: flex-start; }
+  .li-foot { display: inline-flex; align-items: center; gap: 8px; color: #fff !important; font-weight: 600; }
+  .li-foot:hover { text-decoration: underline; }
   @media (prefers-reduced-motion: reduce) { .stage * { transition: none !important; animation: none !important; } }
   @media print { .sheetwin { display: none; } .appwin .hi, .appwin .t, .appwin .wk, .float { opacity: 1 !important; transform: none !important; } }
 
@@ -1072,10 +1079,9 @@
     </div>
     <div class="studio-body">
       <div class="studio-copy">
-        <p>A year ago, Brendan and WJ, two Industrial Engineers from Stellenbosch University, left the startup world to build something of their own. Seeing what AI can do, they took a leap of faith: build normal, useful software for normal people. The shop around the corner, the family business, or a bigger team without its own tech people.</p>
-        <p>Most businesses run on software that was built for someone else. You change how you work to fit the system, and you pay for a hundred features to use five. <strong>We do it the other way around.</strong> We take the spreadsheet with a million copies, the WhatsApp groups and the systems that don't talk to each other, and turn them into clean software built around how your team already works, with proper user management and security from day one.</p>
-        <p>Software has never been easier to build. That doesn't make it secure, POPIA-compliant or easy to maintain. That part is still engineering, and it's where we spend our time.</p>
-        <p>Carl Laubscher, an admitted attorney who works in process improvement, has since joined the team. You work directly with the three of us. No account managers, no handoffs. We build it, hand it over, and you own it. When you want to grow it, we're here.</p>
+        <p>Started by two Industrial Engineers from Stellenbosch University and now joined by an attorney, we are <strong>problem solvers at our core</strong>. We bridge the gap between complex business processes and clean technical execution, solving data and operational efficiency challenges with purpose-built software.</p>
+        <p>You work directly with the engineers building your software. No account managers, no handoffs, no off-the-shelf compromises. Because we understand both the operational problem and the code behind it, what we ship fits the way your business actually runs.</p>
+        <p>We build it secure and POPIA-compliant from day one, hand it over, and you own it. No bloated features you'll never use, and no system that breaks when one person leaves. When you want to grow it, we're here.</p>
       </div>
       <div class="founders">
         <div class="founder">
@@ -1084,6 +1090,7 @@
             <div>
               <div class="name">Brendan du Toit</div>
               <a class="email" href="mailto:brendan@duotechnology.co.za">brendan@duotechnology.co.za</a>
+              <a class="li-link" href="https://www.linkedin.com/in/brendan-du-toit-573477214/" target="_blank" rel="noopener" aria-label="Brendan du Toit on LinkedIn"><svg class="li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /> <rect width="4" height="12" x="2" y="9" /> <circle cx="4" cy="4" r="2" /></svg>LinkedIn</a>
             </div>
           </div>
           <blockquote class="quote">“Most SMEs have the data they need. They just can’t get to it when it matters.”</blockquote>
@@ -1094,6 +1101,7 @@
             <div>
               <div class="name">WJ du Plessis</div>
               <a class="email" href="mailto:wj@duotechnology.co.za">wj@duotechnology.co.za</a>
+              <a class="li-link" href="https://www.linkedin.com/in/w-j-du-plessis-15480a213/" target="_blank" rel="noopener" aria-label="WJ du Plessis on LinkedIn"><svg class="li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /> <rect width="4" height="12" x="2" y="9" /> <circle cx="4" cy="4" r="2" /></svg>LinkedIn</a>
             </div>
           </div>
           <blockquote class="quote">“Good software fits the way the business actually runs, not the other way around.”</blockquote>
@@ -1104,6 +1112,7 @@
             <div>
               <div class="name">Carl Laubscher</div>
               <a class="email" href="mailto:carl@duotechnology.co.za">carl@duotechnology.co.za</a>
+              <a class="li-link" href="https://www.linkedin.com/in/carl-laubscher-0886a9223/" target="_blank" rel="noopener" aria-label="Carl Laubscher on LinkedIn"><svg class="li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /> <rect width="4" height="12" x="2" y="9" /> <circle cx="4" cy="4" r="2" /></svg>LinkedIn</a>
             </div>
           </div>
           <blockquote class="quote">“Nobody deliberately settles for systems that don't quite work. But once you notice their flaws, keeping them is a choice, and rarely a cheap one.”</blockquote>
@@ -1214,6 +1223,10 @@
         <div>
           <div class="c-name">Based in</div>
           <div class="c-line">Stellenbosch, South Africa<br>Working with SMEs nationwide</div>
+        </div>
+        <div>
+          <div class="c-name">Follow us</div>
+          <div class="c-line"><a class="li-foot" href="https://www.linkedin.com/company/duo-technology-studio/" target="_blank" rel="noopener"><svg class="li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /> <rect width="4" height="12" x="2" y="9" /> <circle cx="4" cy="4" r="2" /></svg>Duo Technology Studio on LinkedIn</a></div>
         </div>
       </div>
     </div>
